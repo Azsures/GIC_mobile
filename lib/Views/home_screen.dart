@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart'; // Import to access the themeNotifier
 import 'register_client_view.dart';
+import 'sale_view.dart';
 import 'consult_data_client_list.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -111,7 +112,10 @@ class HomeScreen extends StatelessWidget {
               icon: Icons.shopping_cart,
               label: 'Realizar Venda',
               onTap: () {
-                // TODO: Navigate to Sales screen
+                Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SaleScreen()),
+                );
               },
             ),
             _MenuButton(
@@ -147,7 +151,7 @@ class _MenuButton extends StatelessWidget {
 
     return Card(
       // The Card widget provides the rounded border and shadow
-      clipBehavior: Clip.antiAlias, // Ensures the InkWell ripple stays inside the rounded border
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.0),
       ),
