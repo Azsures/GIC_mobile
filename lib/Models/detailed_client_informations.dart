@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'register_client_model.dart';
 
 // Data class for a single order

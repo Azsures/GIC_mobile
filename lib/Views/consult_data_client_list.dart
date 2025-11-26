@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import '../Controllers/consult_data_client_list.dart';
+import '../Controllers/sales_controller.dart';
 
-class ClientListScreen extends StatefulWidget {
-  const ClientListScreen({super.key});
+class ClientListScreen extends StatefulWidget{
+  final int parentID = 0;
+  const ClientListScreen({super.key, parentID});
 
   @override
   State<ClientListScreen> createState() => _ClientListScreenState();
 }
 
-class _ClientListScreenState extends State<ClientListScreen> {
+class _ClientListScreenState extends State<ClientListScreen>{
+  int parent = 0;
   late final ClientListController _controller;
+  late final SalesController _salesController;
 
   @override
   void initState() {
@@ -69,7 +73,9 @@ class _ClientListScreenState extends State<ClientListScreen> {
                           title: Text(client.name),
                           subtitle: Text(client.phone),
                           trailing: const Icon(Icons.chevron_right),
-                          onTap: () => _controller.navigateToClientDetails(context, client),
+                          onTap: () {
+                            _controller.navigateToClientDetails(context, client);
+                          }
                         ),
                       );
                     },
